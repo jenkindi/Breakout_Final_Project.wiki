@@ -1,11 +1,11 @@
 # Breakout Project Report
 ## A high-level description of the problem
-* In this project we created a game similar to Breakout by Atari. For this project we programed a DE1-Soc board using the Verilog hardware description langued through Quartus software.
+In this project we created a game similar to Breakout by Atari. For this project we programed a DE1-Soc board using the Verilog hardware description langued through Quartus software.
 ## Relevant background information to understand the problem and to get more information on the problem
-* The direction of the ball is determined by where it hits on the paddle. The closer the ball is to the edge of the paddle, the smaller the angle at which the ball is reflected. When the ball is reflected off of a block or a wall the ball is reflected at the same angle that it hit the object at.
+The direction of the ball is determined by where it hits on the paddle. The closer the ball is to the edge of the paddle, the smaller the angle at which the ball is reflected. When the ball is reflected off of a block or a wall the ball is reflected at the same angle that it hit the object at.
 
 ## Design description
-* The basic idea of our version of Atari Breakout, and all of its different variations, is a game that moves sequentially through three states, Start -> Play -> Win/Lose.  The initial Start state sets up the display, showing the ball, paddle, and all of the blocks.  Then once the game starts, you enter the Play state where the ball starts moving and you use the paddle to deflect the ball and hit all of the blocks on the screen.  After each hit, the block that was hit disappears and the game ends once all the blocks have been hit, Win state, or the ball makes it mast the paddle and the player enters the Lose state.
+The basic idea of our version of Atari Breakout, and all of its different variations, is a game that moves sequentially through three states, Start -> Play -> Win/Lose.  The initial Start state sets up the display, showing the ball, paddle, and all of the blocks.  Then once the game starts, you enter the Play state where the ball starts moving and you use the paddle to deflect the ball and hit all of the blocks on the screen.  After each hit, the block that was hit disappears and the game ends once all the blocks have been hit, Win state, or the ball makes it mast the paddle and the player enters the Lose state.
 
 ### Breakdown on key parts of the game
 When starting the design process it was important to start listing out all of the different aspects that would be required: blocks, ball, paddle, boundaries, and collisions.  
@@ -67,7 +67,7 @@ After each collision both variables will go back to zero and await the next coll
 This module incorporates a 7 stage finite state machine that operates and changes state every single tick of the game clock.  It operates between the Start, Start_Ball_Move, Ball_Move, Switch_X, Switch_Y, Paddle, and Done states.
 Start: Active until the user starts the game
 Start_Ball_Move: Initializes ball movement straight down once game starts
-Ball_move:  Ball moves in the vector corresponding to the current movement vector defined as `ball_angle`.  The `vert_vector’ variable is also used to set if the ball is moving up or down.  Stays in this state until a collision occurs.
+Ball_move:  Ball moves in the vector corresponding to the current movement vector defined as `ball_angle`.  The `vert_vector` variable is also used to set if the ball is moving up or down.  Stays in this state until a collision occurs.
 Switch_X: This state occurs when the ball collides with either wall or any of the left right boundaries of the current existing blocks.  The x component of the vector is flipped to its opposite, so the ball moves in the opposite x direction but with the same magnitude.
 Switch_Y: This state occurs when the ball collides with the ceiling or any of the top bottom boundaries of the current existing blocks. The y component of the vector is flipped to its opposite, so the ball movies in the opposite y direction but with the same magnitude
 Paddle:  When the ball collides with the paddle, a new movement vector is defined and the `vert_vector` of the ball switches so the ball is now going up.
@@ -98,6 +98,8 @@ When working through generating the design for our project we made sure to work 
 * Implemented the ball move and paddle collision modules at the same time so the ball would start moving down, and would take the movement vector corresponding to where it collided with the paddle.
 * Added the boundary collision, so the ball would bounce throughout the screen.
 * The block module was the final piece that we implemented and completed the game
+### Final Result:  
+Our finished game successfully operates our own personal take on Atari Breakout.  The ball correctly takes on a new angle based on where it hits the paddle, and all of its collisions with the boundaries and blocks operate as they should.  Each block disappears when hit, so that it no longer can create collisions, and the overall game logic works correctly displaying what happens when you win and lose.  The demonstration of our game can be seen in the Youtube link below, where we demonstrate what happens when all of the blocks are hit, and also if the ball falls below the paddle.
 
 
 ## A conclusion summarizing the project and what was presented in this document
@@ -109,4 +111,6 @@ When working through generating the design for our project we made sure to work 
 
 
 
-[YouTube Video of Project](https://youtube.com/shorts/4mTbt8Pvw8M?feature=share)
+[Basic Gameplay](https://youtube.com/shorts/huwnWrDuKDE)
+[Win Example](https://youtube.com/shorts/wK5194AA0f8)
+[Lose Example](https://youtube.com/shorts/XZ2VNXdS1Fs)
