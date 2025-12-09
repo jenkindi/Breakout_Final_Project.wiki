@@ -111,6 +111,6 @@ Our finished game successfully operates our own personal take on Atari Breakout.
 
 
 
-[Basic Gameplay](https://youtube.com/shorts/huwnWrDuKDE)
-[Win Example](https://youtube.com/shorts/wK5194AA0f8)
-[Lose Example](https://youtube.com/shorts/XZ2VNXdS1Fs)
+* [Basic Gameplay](https://youtube.com/shorts/huwnWrDuKDE)
+* [Win Example](https://youtube.com/shorts/wK5194AA0f8)
+* [Lose Example](https://youtube.com/shorts/XZ2VNXdS1Fs)
