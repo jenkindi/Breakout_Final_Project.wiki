@@ -99,17 +99,17 @@ When working through generating the design for our project we made sure to work 
 * Added the boundary collision, so the ball would bounce throughout the screen.
 * The block module was the final piece that we implemented and completed the game
 ### Final Result:  
-Our finished game successfully operates our own personal take on Atari Breakout.  The ball correctly takes on a new angle based on where it hits the paddle, and all of its collisions with the boundaries and blocks operate as they should.  Each block disappears when hit, so that it no longer can create collisions, and the overall game logic works correctly displaying what happens when you win and lose.  The demonstration of our game can be seen in the Youtube link below, where we demonstrate what happens when all of the blocks are hit, and also if the ball falls below the paddle.
+Our finished game successfully operates our own personal take on Atari Breakout.  The ball correctly takes on a new angle based on where it hits the paddle, and all of its collisions with the boundaries and blocks operate as they should.  Each block disappears when hit, so that it no longer can create collisions, and the overall game logic works correctly displaying what happens when you win and lose.  The demonstration of our game can be seen in the YouTube link below, where we demonstrate what happens when all of the blocks are hit, and also if the ball falls below the paddle.
 
 
-## A conclusion summarizing the project and what was presented in this document
+## Conclusion
+In this project, we used our knowledge of digital system design and Verilog to build a complete hardware version of Atari Breakout using FPGA logic and VGA output. Developing this project required coordinating multiple independent modules, handling timing, implementing collision detection, and designing finite state machines that controlled the game’s flow. The final result is a fully functional and visually interactive design, as seen in the video demonstrations
 
-## Citations for which design elements are borrowed from others in and out of the class. Includes links to these users and highlighted code.
+## Citations
 
+VGA driver was acquired through Dr. Jamieson. Folder name: vga_driver_memory_2
 
-
-
-
+## Video Demonstration
 
 * [Basic Gameplay](https://youtube.com/shorts/huwnWrDuKDE)
 * [Win Example](https://youtube.com/shorts/wK5194AA0f8)
