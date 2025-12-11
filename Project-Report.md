@@ -118,7 +118,8 @@ In this project, we used our knowledge of digital system design and Verilog to b
 
 ## Citations
 
-VGA driver was acquired through [Dr. Jamieson](https://www.drpeterjamieson.com/teaching.html). Folder name: vga_driver_memory_2
+VGA driver was acquired through [Dr. Jamieson](https://www.drpeterjamieson.com/teaching.html). Folder name: [vga_driver](https://github.com/jenkindi/Breakout_Final_Project/tree/main/vga_driver)
+* Used in [vga_driver_memory.v lines 123-139](https://github.com/jenkindi/Breakout_Final_Project/blob/main/vga_driver_memory.v)
 
 ## Video Demonstration
 
