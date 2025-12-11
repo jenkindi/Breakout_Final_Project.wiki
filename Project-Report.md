@@ -18,7 +18,7 @@ When starting the design process it was important to start listing out all of th
 ### Module Breakdown
 #### Top Level Module (vga_driver_memory.v)
 
-* This is the overall module of the project and includes the overall Finite State Machine that moves sequentially through three states: Start -> Play -> Win/Lose.  It stays in the start state until the start button is pressed, where it then enters the play state as the ball starts moving around the screen.  Once, the ball hits all of the blocks the game enters the win state, and if the ball falls below the paddle before it instead enters the lose state.
+* This is the overall module of the project and includes the overall Finite State Machine that moves sequentially through three states: Start -> Play -> Win/Lose.  It stays in the start state until the start button is pressed, where it then enters the play state as the ball starts moving around the screen.  Once, the ball hits all of the blocks the game enters the win state, and if the ball falls below the paddle before it instead enters the lose state.  The win, lose, and play states can be viewed by clicking the links at the bottom of this report.
 * This module also includes the main inputs to the game which are a start button, reset button, and two buttons meant for controlling the left and right movements of the paddle.  All of these inputs are controlled by keys on the DE1-SoC FPGA board.
 * It further instantiates all of the other modules. These include the block collision, paddle movement and collision, boundary collision, ball movement, game clock, display, and vga driver modules.
 * The final aspects of this module include the starting x and y positions of all 24 blocks, as well as all of the wires that interlock variables between the module instantiations.
@@ -33,14 +33,14 @@ When starting the design process it was important to start listing out all of th
 
 #### Paddle Movement Module (paddle_move.v)
 
-> * This module control the paddle’s left and right movements
+* This module control the paddle’s left and right movements
 * It incorporates a Finite State Machine that begins in the Start state and then operates within the Stay, Move_L, and Move_R states once the game begins.
 * If the left movement key is pressed the paddle will move left, if the right movement key is pressed the paddle will move right, and if both keys or no keys are pressed the paddle will remain still.
 * It is also important to note that the paddle will stop moving once it reaches either of the left and right boundaries and just remain still.
 
 #### Paddle Collision Module (paddle_collision.v)
 
-> * This module’s purpose is to identify when the ball collides with the paddle and then to assign the ball a new movement vector.
+* This module’s purpose is to identify when the ball collides with the paddle and then to assign the ball a new movement vector.
 * It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the clock to see if the ball's x and y coordinates ever hit the top edge of the paddle.
 * If the ball’s coordinates are somewhere along the top edge of the paddle, `paddle_col` will turn to one for a clock cycle in order to register this collision.
 * Whenever the ball collides with the paddle, a `ball_angle` variable will also be assigned a new value.  This depends on where the ball hits on the paddle. The paddle is a total of 160 pixels in width in the x direction, with each segment assigned a different ball movement vector. 
@@ -55,43 +55,43 @@ When starting the design process it was important to start listing out all of th
 
 #### Boundary Collision Module (boundary_collision.v)
 
-> This module’s purpose is to identify when the ball collides with either the walls or ceiling.
-It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the clock to see if ball’s x and y coordinates ever reach any of the walls or ceiling.
-If the ball’s coordinates are somewhere along the ceiling, the `ceiling_col` will turn to one for a clock cycle in order to register this collision.
-If the ball’s coordinates are somewhere along either wall, the `wall_col` will turn to one for a clock cycle in order to register this collision.
-After each collision both variables will go back to zero and await the next collision.
+* This module’s purpose is to identify when the ball collides with either the walls or ceiling.
+* It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the clock to see if ball’s x and y coordinates ever reach any of the walls or ceiling.
+* If the ball’s coordinates are somewhere along the ceiling, the `ceiling_col` will turn to one for a clock cycle in order to register this collision.
+* If the ball’s coordinates are somewhere along either wall, the `wall_col` will turn to one for a clock cycle in order to register this collision.
+* After each collision both variables will go back to zero and await the next collision.
 
 #### Ball Movement Module (ball_move.v)
 
-> The ball movement module controls all of the ball's movements across the board which includes all of the changing directions when collisions occur.  
-This module incorporates a 7 stage finite state machine that operates and changes state every single tick of the game clock.  It operates between the Start, Start_Ball_Move, Ball_Move, Switch_X, Switch_Y, Paddle, and Done states.
-Start: Active until the user starts the game
-Start_Ball_Move: Initializes ball movement straight down once game starts
-Ball_move:  Ball moves in the vector corresponding to the current movement vector defined as `ball_angle`.  The `vert_vector` variable is also used to set if the ball is moving up or down.  Stays in this state until a collision occurs.
-Switch_X: This state occurs when the ball collides with either wall or any of the left right boundaries of the current existing blocks.  The x component of the vector is flipped to its opposite, so the ball moves in the opposite x direction but with the same magnitude.
-Switch_Y: This state occurs when the ball collides with the ceiling or any of the top bottom boundaries of the current existing blocks. The y component of the vector is flipped to its opposite, so the ball movies in the opposite y direction but with the same magnitude
-Paddle:  When the ball collides with the paddle, a new movement vector is defined and the `vert_vector` of the ball switches so the ball is now going up.
-Done: If the ball ever goes below the paddle, the module remains in this state and the loss variable is switched to one and the game is over.
+* The ball movement module controls all of the ball's movements across the board which includes all of the changing directions when collisions occur.  
+* This module incorporates a 7 stage finite state machine that operates and changes state every single tick of the game clock.  It operates between the Start, Start_Ball_Move, Ball_Move, Switch_X, Switch_Y, Paddle, and Done states.
+  * Start: Active until the user starts the game
+  * Start_Ball_Move: Initializes ball movement straight down once game starts
+  * Ball_move:  Ball moves in the vector corresponding to the current movement vector defined as `ball_angle`.  The `vert_vector` variable is also used to set if the ball is moving up or down.  Stays in this state until a collision occurs.
+  * Switch_X: This state occurs when the ball collides with either wall or any of the left right boundaries of the current existing blocks.  The x component of the vector is flipped to its opposite, so the ball moves in the opposite x direction but with the same magnitude.
+  * Switch_Y: This state occurs when the ball collides with the ceiling or any of the top bottom boundaries of the current existing blocks. The y component of the vector is flipped to its opposite, so the ball movies in the opposite y direction but with the same magnitude
+  * Paddle:  When the ball collides with the paddle, a new movement vector is defined and the `vert_vector` of the ball switches so the ball is now going up.
+  * Done: If the ball ever goes below the paddle, the module remains in this state and the loss variable is switched to one and the game is over.
 
 #### Game Clock Module (new_clock.v)
 
-> The purpose of this module is to create a slower clock for the game opposed to the standard 50Mhz clock.  A slower clock allows for the ball and paddle to move at a reasonable speed that can be seen by the user.
-This clock is created by essentially just counting 300,000 50MHz clock ticks and then turning the game clock to one, and then back off again and resetting the counter.  The 300,000 number comes from testing out different speeds and finding something that looked reasonable on display.
+* The purpose of this module is to create a slower clock for the game opposed to the standard 50Mhz clock.  A slower clock allows for the ball and paddle to move at a reasonable speed that can be seen by the user.
+* This clock is created by essentially just counting 300,000 50MHz clock ticks and then turning the game clock to one, and then back off again and resetting the counter. The 300,000 number comes from testing out different speeds and finding something that looked reasonable on display.
 
 #### Display Module (display.v)
 
-> This module is used to determine what color every pixel on the screen should be at all times.  The top module loops all of the pixels on the screen though this instantiation, where the output color is displayed for each pixel.
-The Finite State Machine for this module operates between the XY state as well as states for four different colors: Red, White, Black, and Green.  
-The XY operates through a bunch of if statements that determine what color that pixel should be.  The blocks alternate between red and white colors, so pixels falling within each block are assigned their corresponding color.  But, if the `hit` variable for that block is one, then there will be no block displayed.  The paddle and ball will make the pixels within their boundaries white, and every other pixel on the screen will be black.  
-The screen will turn Green when all the blocks have been hit, and will turn red if the game has been lost.
-For each pixel, the output is a 24 bit color code that corresponds to the correct color that goes into the vga driver in the main module.
+* This module is used to determine what color every pixel on the screen should be at all times.  The top module loops all of the pixels on the screen though this instantiation, where the output color is displayed for each pixel.
+* The Finite State Machine for this module operates between the XY state as well as states for four different colors: Red, White, Black, and Green.  
+* The XY operates through a bunch of if statements that determine what color that pixel should be.  The blocks alternate between red and white colors, so pixels falling within each block are assigned their corresponding color.  But, if the `hit` variable for that block is one, then there will be no block displayed.  The paddle and ball will make the pixels within their boundaries white, and every other pixel on the screen will be black.  
+* The screen will turn Green when all the blocks have been hit, and will turn red if the game has been lost.
+* For each pixel, the output is a 24 bit color code that corresponds to the correct color that goes into the vga driver in the main module.
 
 
 
 
 ## Results
 When working through generating the design for our project we made sure to work step by step and focus on generating, implementing, and debugging one module at a time.  This way the project had some sort of result at all times, and was just improved with every new module. Our step by step process is as follow:
-* We first spent time understanding Dr. Jamieson vga driver and how to use it.  We practiced by making different shapes on the screen and testing out different color codes.
+* We first spent time understanding Dr. Jamieson's vga driver and how to use it.  We practiced by making different shapes on the screen and testing out different color codes.
 * Generated the display module so that all the blocks could be seen, as well as a stationary ball and paddle.
 * Created the game clock so that the paddle and ball could move accurately in the future.
 * Created the paddle move module, so the paddle would be receptive to the keys and would move as we pressed them. 
