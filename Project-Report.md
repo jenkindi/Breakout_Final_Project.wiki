@@ -1,10 +1,10 @@
 # Breakout Project Report
-## A high-level description of the problem
-In this project we created a game similar to Breakout by Atari. For this project we programed a DE1-Soc board using the Verilog hardware description langued through Quartus software.
-## Relevant background information to understand the problem and to get more information on the problem
-The direction of the ball is determined by where it hits on the paddle. The closer the ball is to the edge of the paddle, the smaller the angle at which the ball is reflected. When the ball is reflected off of a block or a wall the ball is reflected at the same angle that it hit the object at.
+## High Level Description
+In this project we created a game similar to Breakout by Atari. The goal of Breakout by Atari is to destroy all the bricks that are at the top of the screen using a paddle to bounce a ball to hit them all of them. For this project we programed a DE1-Soc board using the Verilog hardware description langued through Quartus software.
+## Background Information
+The direction of the ball is determined by where it hits on the paddle. The closer the ball is to the edge of the paddle, the sharper the angle at which the ball is reflected. When the ball is reflected off of a block or a wall the ball is reflected at the same angle that it hit the object at.
 
-## Design description
+## Design Description
 The basic idea of our version of Atari Breakout, and all of its different variations, is a game that moves sequentially through three states, Start -> Play -> Win/Lose.  The initial Start state sets up the display, showing the ball, paddle, and all of the blocks.  Then once the game starts, you enter the Play state where the ball starts moving and you use the paddle to deflect the ball and hit all of the blocks on the screen.  After each hit, the block that was hit disappears and the game ends once all the blocks have been hit, Win state, or the ball makes it mast the paddle and the player enters the Lose state.
 
 ### Breakdown on key parts of the game
