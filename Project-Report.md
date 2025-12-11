@@ -18,40 +18,40 @@ When starting the design process it was important to start listing out all of th
 ### Module Breakdown
 #### Top Level Module (vga_driver_memory.v)
 
-> * This is the overall module of the project and includes the overall Finite State Machine that moves sequentially through three states: Start -> Play -> > Win/Lose.  It stays in the start state until the start button is pressed, where it then enters the play state as the ball starts moving around the screen.  Once, the ball hits all of the blocks the game enters the win state, and if the ball falls below the paddle before it instead enters the lose state.
+* This is the overall module of the project and includes the overall Finite State Machine that moves sequentially through three states: Start -> Play -> Win/Lose.  It stays in the start state until the start button is pressed, where it then enters the play state as the ball starts moving around the screen.  Once, the ball hits all of the blocks the game enters the win state, and if the ball falls below the paddle before it instead enters the lose state.
 * This module also includes the main inputs to the game which are a start button, reset button, and two buttons meant for controlling the left and right movements of the paddle.  All of these inputs are controlled by keys on the DE1-SoC FPGA board.
 * It further instantiates all of the other modules. These include the block collision, paddle movement and collision, boundary collision, ball movement, game clock, display, and vga driver modules.
 * The final aspects of this module include the starting x and y positions of all 24 blocks, as well as all of the wires that interlock variables between the module instantiations.
 
 #### Block Module (block_collision.v)
 
-> * This module’s purpose is to identify when the ball collides with the boundaries of any of the blocks.
-It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the game clock to see if ball’s x and y coordinates ever reach any of the boundaries on a given block.
-If the ball’s coordinates are somewhere along the top or bottom of the block, the block’s `blockTB_col` and `hit` variables turn to one for the given clock cycle.
-If the ball’s coordinates are somewhere along the left or right of the block, the block’s `blockLR_col` and `hit` variables turn to one for the given clock cycle.
-After the first time either a TB or LR collision occurs, the block’s `hit` variable is permanently set to one and its `blockTB_col` and `blockLR_col` are set to zero.  This way, once a block gets hit, the block will disappear because `hit` is 1 and then it will no longer register any collisions.
+* This module’s purpose is to identify when the ball collides with the boundaries of any of the blocks.
+* It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the game clock to see if ball’s x and y coordinates ever reach any of the boundaries on a given block.
+* If the ball’s coordinates are somewhere along the top or bottom of the block, the block’s `blockTB_col` and `hit` variables turn to one for the given clock cycle.
+* If the ball’s coordinates are somewhere along the left or right of the block, the block’s `blockLR_col` and `hit` variables turn to one for the given clock cycle.
+* After the first time either a TB or LR collision occurs, the block’s `hit` variable is permanently set to one and its `blockTB_col` and `blockLR_col` are set to zero.  This way, once a block gets hit, the block will disappear because `hit` is 1 and then it will no longer register any collisions.
 
 #### Paddle Movement Module (paddle_move.v)
 
-> This module control the paddle’s left and right movements
-It incorporates a Finite State Machine that begins in the Start state and then operates within the Stay, Move_L, and Move_R states once the game begins.
-If the left movement key is pressed the paddle will move left, if the right movement key is pressed the paddle will move right, and if both keys or no keys are pressed the paddle will remain still.
-It is also important to note that the paddle will stop moving once it reaches either of the left and right boundaries and just remain still.
+> * This module control the paddle’s left and right movements
+* It incorporates a Finite State Machine that begins in the Start state and then operates within the Stay, Move_L, and Move_R states once the game begins.
+* If the left movement key is pressed the paddle will move left, if the right movement key is pressed the paddle will move right, and if both keys or no keys are pressed the paddle will remain still.
+* It is also important to note that the paddle will stop moving once it reaches either of the left and right boundaries and just remain still.
 
 #### Paddle Collision Module (paddle_collision.v)
 
-> This module’s purpose is to identify when the ball collides with the paddle and then to assign the ball a new movement vector.
-It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the clock to see if the ball's x and y coordinates ever hit the top edge of the paddle.
-If the ball’s coordinates are somewhere along the top edge of the paddle, `paddle_col` will turn to one for a clock cycle in order to register this collision.
-Whenever the ball collides with the paddle, a `ball_angle` variable will also be assigned a new value.  This depends on where the ball hits on the paddle. The paddle is a total of 160 pixels in width in the x direction, with each segment assigned a different ball movement vector. 
-0 to 20: Every game clock cycle the ball will move three pixels to the left and one pixel up.
-20 to 40: Every game clock cycle the ball will move two pixels to the left and one pixel up.
-40 to 70: Every game clock cycle the ball will move one pixel to the left and one pixel up.
-70 to 90: Every game clock cycle the ball will move one pixel up.
-90 to 120: Every game clock cycle the ball will move one pixel to the right and one pixel up.
-120 to 140: Every game clock cycle the ball will move two pixels to the right and one pixel up.
-140 to 160: Every game clock cycle the ball will move three pixels to the right and one pixel up.
-After every collision the `paddle_col` will go back to zero, but the `ball_angle` variable will remain the same until the ball hits the paddle again.
+> * This module’s purpose is to identify when the ball collides with the paddle and then to assign the ball a new movement vector.
+* It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the clock to see if the ball's x and y coordinates ever hit the top edge of the paddle.
+* If the ball’s coordinates are somewhere along the top edge of the paddle, `paddle_col` will turn to one for a clock cycle in order to register this collision.
+* Whenever the ball collides with the paddle, a `ball_angle` variable will also be assigned a new value.  This depends on where the ball hits on the paddle. The paddle is a total of 160 pixels in width in the x direction, with each segment assigned a different ball movement vector. 
+  * 0 to 20: Every game clock cycle the ball will move three pixels to the left and one pixel up.
+  * 20 to 40: Every game clock cycle the ball will move two pixels to the left and one pixel up.
+  * 40 to 70: Every game clock cycle the ball will move one pixel to the left and one pixel up.
+  * 70 to 90: Every game clock cycle the ball will move one pixel up.
+  * 90 to 120: Every game clock cycle the ball will move one pixel to the right and one pixel up.
+  * 120 to 140: Every game clock cycle the ball will move two pixels to the right and one pixel up.
+  * 140 to 160: Every game clock cycle the ball will move three pixels to the right and one pixel up.
+* After every collision the `paddle_col` will go back to zero, but the `ball_angle` variable will remain the same until the ball hits the paddle again.
 
 #### Boundary Collision Module (boundary_collision.v)
 
