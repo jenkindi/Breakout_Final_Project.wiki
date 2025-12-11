@@ -118,7 +118,7 @@ In this project, we used our knowledge of digital system design and Verilog to b
 
 ## Citations
 
-VGA driver was acquired through Dr. Jamieson. Folder name: vga_driver_memory_2
+VGA driver was acquired through [Dr. Jamieson](https://www.drpeterjamieson.com/teaching.html). Folder name: vga_driver_memory_2
 
 ## Video Demonstration
 
