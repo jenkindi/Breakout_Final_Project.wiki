@@ -14,9 +14,13 @@ When starting the design process it was important to start listing out all of th
 * Paddle: The paddle also requires an initial x and y coordinate as well as an x-size and y-size.  There would also need to be two inputs that controlled which directions the paddle moved in the x direction.  This paddle also would be needed to trigger collisions with the ball.
 * Boundaries: The boundaries need to restrict the movement of the ball and paddle, so that everything remains on the screen.  The boundaries would need to trigger collisions whenever the ball or paddle contacted it.
 * Collisions:  Whenever the ball collides with the boundaries, paddle, or blocks we needed to flip either the x component or y component of the ball’s movement vector so that the ball can bounce.
+
 We went from a white board of generating as many elements as possible that needed to be included,
+
 ![IMG_8594](https://github.com/user-attachments/assets/90d28caa-c648-4e06-9ac1-6c8941982594)
+
 To a finished user interface that incorporates all the key components we identified
+
 ![IMG_8674](https://github.com/user-attachments/assets/a9544ef5-abae-46bf-9f88-54524c965240)
 
 ### Module Breakdown
@@ -47,7 +51,7 @@ To a finished user interface that incorporates all the key components we identif
 * This module’s purpose is to identify when the ball collides with the paddle and then to assign the ball a new movement vector.
 * It incorporates a Finite State Machine that just goes from the Start state to the Go state once the game starts.  In the Go state, this module checks every tick of the clock to see if the ball's x and y coordinates ever hit the top edge of the paddle.
 * If the ball’s coordinates are somewhere along the top edge of the paddle, `paddle_col` will turn to one for a clock cycle in order to register this collision.
-* Whenever the ball collides with the paddle, a `ball_angle` variable will also be assigned a new value.  This depends on where the ball hits on the paddle. The paddle is a total of 160 pixels in width in the x direction, with each segment assigned a different ball movement vector. 
+* Whenever the ball collides with the paddle, a `ball_angle` variable will also be assigned a new value using a look up table based on where the ball hits on the paddle. The paddle is a total of 160 pixels in width in the x direction, with each segment assigned a different ball movement vector. 
   * 0 to 20: Every game clock cycle the ball will move three pixels to the left and one pixel up.
   * 20 to 40: Every game clock cycle the ball will move two pixels to the left and one pixel up.
   * 40 to 70: Every game clock cycle the ball will move one pixel to the left and one pixel up.
@@ -55,7 +59,11 @@ To a finished user interface that incorporates all the key components we identif
   * 90 to 120: Every game clock cycle the ball will move one pixel to the right and one pixel up.
   * 120 to 140: Every game clock cycle the ball will move two pixels to the right and one pixel up.
   * 140 to 160: Every game clock cycle the ball will move three pixels to the right and one pixel up.
-<img width="1292" height="737" alt="Screenshot 2025-12-11 110442" src="https://github.com/user-attachments/assets/bdb4f1c2-f2dd-493c-a93d-96f46434b3c6" />
+
+All of the possible paths the ball can take after hitting the paddle:
+
+<img width="1292" height="737" alt="Screenshot 2025-12-11 110442" src="https://github.com/user-attachments/assets/b1ce280d-5cc5-40f8-8d56-455ece1e0462" />
+
 
 * After every collision the `paddle_col` will go back to zero, but the `ball_angle` variable will remain the same until the ball hits the paddle again.
 
