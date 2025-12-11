@@ -8,12 +8,16 @@ The direction of the ball is determined by where it hits on the paddle. The clos
 The basic idea of our version of Atari Breakout, and all of its different variations, is a game that moves sequentially through three states, Start -> Play -> Win/Lose.  The initial Start state sets up the display, showing the ball, paddle, and all of the blocks.  Then once the game starts, you enter the Play state where the ball starts moving and you use the paddle to deflect the ball and hit all of the blocks on the screen.  After each hit, the block that was hit disappears and the game ends once all the blocks have been hit, Win state, or the ball makes it mast the paddle and the player enters the Lose state.
 
 ### Breakdown on key parts of the game
-When starting the design process it was important to start listing out all of the different aspects that would be required: blocks, ball, paddle, boundaries, and collisions.  
+When starting the design process it was important to start listing out all of the different aspects that would be required for the user interface: blocks, ball, paddle, boundaries, and collisions. 
 * Block:  Each block requires an initial x and y coordinate that corresponds to the top left of the display, as well as an x-size and y-size.  These blocks would also require a variable to define if the block is alive or not, based on if the ball had collided with it previously.
 * Ball: The ball requires an initial x and y coordinate as well as an x-size and y-size. This ball would also need to be constantly defined by some sort of vector that determined the direction in which the ball would be traveling.
 * Paddle: The paddle also requires an initial x and y coordinate as well as an x-size and y-size.  There would also need to be two inputs that controlled which directions the paddle moved in the x direction.  This paddle also would be needed to trigger collisions with the ball.
 * Boundaries: The boundaries need to restrict the movement of the ball and paddle, so that everything remains on the screen.  The boundaries would need to trigger collisions whenever the ball or paddle contacted it.
 * Collisions:  Whenever the ball collides with the boundaries, paddle, or blocks we needed to flip either the x component or y component of the ball’s movement vector so that the ball can bounce.
+We went from a white board of generating as many elements as possible that needed to be included,
+![IMG_8594](https://github.com/user-attachments/assets/90d28caa-c648-4e06-9ac1-6c8941982594)
+To a finished user interface that incorporates all the key components we identified
+![IMG_8674](https://github.com/user-attachments/assets/a9544ef5-abae-46bf-9f88-54524c965240)
 
 ### Module Breakdown
 #### Top Level Module (vga_driver_memory.v)
@@ -51,6 +55,8 @@ When starting the design process it was important to start listing out all of th
   * 90 to 120: Every game clock cycle the ball will move one pixel to the right and one pixel up.
   * 120 to 140: Every game clock cycle the ball will move two pixels to the right and one pixel up.
   * 140 to 160: Every game clock cycle the ball will move three pixels to the right and one pixel up.
+<img width="1292" height="737" alt="Screenshot 2025-12-11 110442" src="https://github.com/user-attachments/assets/bdb4f1c2-f2dd-493c-a93d-96f46434b3c6" />
+
 * After every collision the `paddle_col` will go back to zero, but the `ball_angle` variable will remain the same until the ball hits the paddle again.
 
 #### Boundary Collision Module (boundary_collision.v)
