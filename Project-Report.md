@@ -41,7 +41,7 @@ To a finished user interface that incorporates all the key components we identif
 
 #### Paddle Movement Module (paddle_move.v)
 
-* This module control the paddle’s left and right movements
+* This module controls the paddle’s left and right movements
 * It incorporates a Finite State Machine that begins in the Start state and then operates within the Stay, Move_L, and Move_R states once the game begins.
 * If the left movement key is pressed the paddle will move left, if the right movement key is pressed the paddle will move right, and if both keys or no keys are pressed the paddle will remain still.
 * It is also important to note that the paddle will stop moving once it reaches either of the left and right boundaries and just remain still.
@@ -59,13 +59,10 @@ To a finished user interface that incorporates all the key components we identif
   * 90 to 120: Every game clock cycle the ball will move one pixel to the right and one pixel up.
   * 120 to 140: Every game clock cycle the ball will move two pixels to the right and one pixel up.
   * 140 to 160: Every game clock cycle the ball will move three pixels to the right and one pixel up.
-
+* After every collision the `paddle_col` will go back to zero, but the `ball_angle` variable will remain the same until the ball hits the paddle again.
 All of the possible paths the ball can take after hitting the paddle:
 
-<img width="1292" height="737" alt="Screenshot 2025-12-11 110442" src="https://github.com/user-attachments/assets/b1ce280d-5cc5-40f8-8d56-455ece1e0462" />
-
-
-* After every collision the `paddle_col` will go back to zero, but the `ball_angle` variable will remain the same until the ball hits the paddle again.
+![IMG_8686](https://github.com/user-attachments/assets/07086369-b470-4ceb-8f37-05bbd09d9459)
 
 #### Boundary Collision Module (boundary_collision.v)
 
