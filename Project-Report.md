@@ -15,7 +15,7 @@ When starting the design process it was important to start listing out all of th
 * Boundaries: The boundaries need to restrict the movement of the ball and paddle, so that everything remains on the screen.  The boundaries would need to trigger collisions whenever the ball or paddle contacted it.
 * Collisions:  Whenever the ball collides with the boundaries, paddle, or blocks we needed to flip either the x component or y component of the ball’s movement vector so that the ball can bounce.
 
-We went from a white board of generating as many elements as possible that needed to be included,
+We went from generating as many elements as possible that needed to be included on a white board,
 
 ![IMG_8594](https://github.com/user-attachments/assets/90d28caa-c648-4e06-9ac1-6c8941982594)
 
